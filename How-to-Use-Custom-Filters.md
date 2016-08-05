@@ -1,0 +1,70 @@
+Varnish HTTP Purge has the ability for users to add in filters.
+
+## Add URLs to be purged
+
+Let's say you have a custom page that lists all your newest content at `example.com/newest` but it's not listed as your 'blog' page in WordPress. When you update a post, this page won't be flushed.
+
+To fix that, you can use the `vhp_purge_urls` filter.
+
+	<?php
+	function my_varnish_urls( $urls, $postid ) {
+		$myurl = 'http://example.com/newest';
+		array_push( $urls, $myurl ) ;
+	return $urls;
+	}
+	add_filter( 'vhp_purge_urls', 'my_varnish_urls' );
+
+This will add the URL on to the list of URLs to be purged.
+
+## Force Schema to HTTPS
+
+By default, Varnish doesn't care about HTTPS. Some people are acutally using https... So for them if they want to force https for purging they can do this:
+
+	<?php
+	function my_varnish_schema() {
+		return 'https://';
+	}
+	add_filter( 'varnish_http_purge_schema', 'my_varnish_schema' );
+
+## Add event to force a purge
+
+In general most people don't need this. But there are rare cases where other plugins update posts and don't trigger the post update commands. 
+
+	<?php
+	function my_varnish_purge_events( $actions ) {
+		$myactions = array(
+			'updated_postmeta',	// When post meta is updated
+			'some_plugin_event,' 	// Some plugin event that edits a post w/out triggering update post
+		);
+		array_push( $actions, $myactions ) ;
+		return $actions;
+	}
+	add_filter( 'varnish_http_purge_events', 'my_varnish_purge_events' );
+
+
+## Add event to force a full site purge
+
+_USE THIS SPARINGLY!!!!_ This can be computationally expensive if you add it in for something like `init` then you will flush your entire cache on every page load. Which ... why? But anyway, here are some examples:
+
+	<?php
+	function my_varnish_purge_events( $actions ) {
+		$myactions = array(
+			'profile_update',		// After a user profile is updated
+			'upgrader_process_complete,' 	// when the download process for a plugin install or update finishes
+		);
+		array_push( $actions, $myactions ) ;
+		return $actions;
+	}
+	add_filter( 'varnish_http_purge_events', 'my_varnish_purge_events' );
+
+	function my_varnish_purge_events_full( $actions ) {
+		$myactions = array(
+			'profile_update',		// After a user profile is updated
+			'upgrader_process_complete,' 	// when the download process for a plugin install or update finishes
+		);
+		array_push( $actions, $myactions ) ;
+		return $actions;
+	}
+	add_filter( 'varnish_http_purge_events_full', 'my_varnish_purge_events_full' );
+
+To use this properly, you'll need **both** calls.
