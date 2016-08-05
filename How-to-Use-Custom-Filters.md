@@ -8,13 +8,45 @@ To fix that, you can use the `vhp_purge_urls` filter.
 
 	<?php
 	function my_varnish_urls( $urls, $postid ) {
-		$myurl = 'http://example.com/newest';
+		$myurl = 'http://example.com/newest/';
 		array_push( $urls, $myurl ) ;
 	return $urls;
 	}
 	add_filter( 'vhp_purge_urls', 'my_varnish_urls' );
 
-This will add the URL on to the list of URLs to be purged.
+This will add the URL on to the list of URLs to be purged. If you have multiple URLs, it would look like this:
+
+`
+<?php
+function my_varnish_urls( $urls, $postid ) {
+	$myurls = array (
+		'http://example.com/newest/',
+		'http://example.com/oldest/',
+		'http://example.com/anotherURL/',
+	);
+
+	if ( !empty($myurls) ) {
+		foreach ($myurls as $url) {
+			array_push($urls, $url ) ;
+		}
+	}
+	return $urls;
+}
+add_filter( 'vhp_purge_urls', 'my_varnish_urls' );
+`
+
+Or you could do it this way:
+
+`
+<?php
+function my_varnish_urls( $urls, $postid ) {
+	array_push($urls, 'http://example.com/newest/');
+	array_push($urls, 'http://example.com/oldest/');
+	array_push($urls, 'http://example.com/anotherURL');
+	return $urls;
+}
+add_filter( 'vhp_purge_urls', 'my_varnish_urls' );
+`
 
 ## Force Schema to HTTPS
 
