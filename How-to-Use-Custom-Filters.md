@@ -16,37 +16,35 @@ To fix that, you can use the `vhp_purge_urls` filter.
 
 This will add the URL on to the list of URLs to be purged. If you have multiple URLs, it would look like this:
 
-`
-<?php
-function my_varnish_urls( $urls, $postid ) {
-	$myurls = array (
-		'http://example.com/newest/',
-		'http://example.com/oldest/',
-		'http://example.com/anotherURL/',
-	);
-
-	if ( !empty($myurls) ) {
-		foreach ($myurls as $url) {
-			array_push($urls, $url ) ;
+	<?php
+	function my_varnish_urls( $urls, $postid ) {
+		$myurls = array (
+			'http://example.com/newest/',
+			'http://example.com/oldest/',
+			'http://example.com/anotherURL/',
+		);
+	
+		if ( !empty($myurls) ) {
+			foreach ($myurls as $url) {
+				array_push($urls, $url ) ;
+			}
 		}
+		return $urls;
 	}
-	return $urls;
-}
-add_filter( 'vhp_purge_urls', 'my_varnish_urls' );
-`
+	add_filter( 'vhp_purge_urls', 'my_varnish_urls' );
 
 Or you could do it this way:
 
-`
-<?php
-function my_varnish_urls( $urls, $postid ) {
-	array_push($urls, 'http://example.com/newest/');
-	array_push($urls, 'http://example.com/oldest/');
-	array_push($urls, 'http://example.com/anotherURL');
-	return $urls;
-}
-add_filter( 'vhp_purge_urls', 'my_varnish_urls' );
-`
+	<?php
+	function my_varnish_urls( $urls, $postid ) {
+		array_push($urls, 'http://example.com/newest/');
+		array_push($urls, 'http://example.com/oldest/');
+		array_push($urls, 'http://example.com/anotherURL');
+		return $urls;
+	}
+	add_filter( 'vhp_purge_urls', 'my_varnish_urls' );
+
+And since you're passing in the Post ID, you can go a step further and check if `$postid` is a post with the custom type of Foobar, and if so, purge something else entirely.
 
 ## Force Schema to HTTPS
 
