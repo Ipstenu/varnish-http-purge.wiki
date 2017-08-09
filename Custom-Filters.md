@@ -73,7 +73,7 @@ In general most people don't need this. But there are rare cases where other plu
 			'updated_postmeta',	// When post meta is updated
 			'some_plugin_event,' 	// Some plugin event that edits a post w/out triggering update post
 		);
-		array_push( $actions, $myactions ) ;
+		array_merge( $actions, $myactions ) ;
 		return $actions;
 	}
 	add_filter( 'varnish_http_purge_events', 'my_varnish_purge_events' );
@@ -92,7 +92,7 @@ _USE THIS SPARINGLY!!!!_ This can be computationally expensive if you add it in 
 			'profile_update',		// After a user profile is updated
 			'upgrader_process_complete,' 	// when the download process for a plugin install or update finishes
 		);
-		array_push( $actions, $myactions ) ;
+		array_merge( $actions, $myactions ) ;
 		return $actions;
 	}
 	add_filter( 'varnish_http_purge_events', 'my_varnish_purge_events' );
@@ -102,7 +102,7 @@ _USE THIS SPARINGLY!!!!_ This can be computationally expensive if you add it in 
 			'profile_update',		// After a user profile is updated
 			'upgrader_process_complete,' 	// when the download process for a plugin install or update finishes
 		);
-		array_push( $actions, $myactions ) ;
+		array_merge $actions, $myactions ) ;
 		return $actions;
 	}
 	add_filter( 'varnish_http_purge_events_full', 'my_varnish_purge_events_full' );
