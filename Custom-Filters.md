@@ -78,6 +78,9 @@ In general most people don't need this. But there are rare cases where other plu
 	}
 	add_filter( 'varnish_http_purge_events', 'my_varnish_purge_events' );
 
+Remember: if you're using `varnish_http_purge_events` then your event _must_ return a post ID.
+
+If you don't have a post ID and you still need this, add it to *both* `varnish_http_purge_events_full` and `varnish_http_purge_events` - but please use this with caution, otherwise you'll be purging everything all the time, and you're a terrible person.
 
 ## Add event to force a full site purge
 
