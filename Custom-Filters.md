@@ -1,5 +1,12 @@
 Varnish HTTP Purge has the ability for users to add in filters.
 
+* `vhp_home_url` - Change the home URL (default is `home_url()`)
+* `vhp_purge_urls` - Add additional URLs to what will be purged
+* `varnish_http_purge_headers` - Allows you to change the HTTP headers to send with a PURGE request. 
+* `varnish_http_purge_schema` - Allows you to change the schema (default is http)
+* `varnish_http_purge_events` - Add a specific event to trigger a page purge
+* `varnish_http_purge_events_full` - Add a specific event to trigger a full site purge
+
 ## Add URLs to be purged
 
 Let's say you have a custom page that lists all your newest content at `example.com/newest` but it's not listed as your 'blog' page in WordPress. When you update a post, this page won't be flushed.
