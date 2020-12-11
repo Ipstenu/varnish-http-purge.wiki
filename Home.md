@@ -1,8 +1,14 @@
-Varnish HTTP Purge sends a PURGE request to the URL of a page or post every time it it modified. This occurs when editing, publishing, commenting or deleting an item, and when changing themes.
+Proxy Cache Purge sends a PURGE request to the URL of a page or post every time it it modified. This occurs when editing, publishing, commenting or deleting an item, and when changing themes.
 
 The plugin is, _intentionally_, simple. It simply runs.
 
-## Debugging
+## Varnish
+
+To manually purge a page: `CURL -X PURGE https://example.com`
+
+To purge wildcard: `CURL -X PURGE https://example.com/.*`
+
+### Debuggging 
 
 If you want to test if Varnish is working, go to Tools -> Varnish Status for a very simple test.
 
