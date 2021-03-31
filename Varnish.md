@@ -2,7 +2,13 @@
 
 [Varnish Cache](https://varnish-cache.org/) is a web application accelerator also known as a caching HTTP reverse proxy. You install it in front of any server that speaks HTTP and configure it to cache the contents. Varnish Cache is really, really fast. It typically speeds up delivery with a factor of 300 - 1000x, depending on your architecture. 
 
+### Configuration
+
 This plugin enables your WordPress site to communicate with Varnish to dynamically empty the cache for any and all updated content. **It does not install nor manage your Varnish configuration.**
+
+The Sample VCLs are provided with no support.
+
+*[Sample VCLs](https://github.com/Ipstenu/varnish-http-purge/wiki/Sample-VCLs)
 
 ### Purging
 
