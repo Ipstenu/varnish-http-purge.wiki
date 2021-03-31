@@ -27,13 +27,25 @@ In the case of memory related issues, the best bet is to disable as many plugins
 
 Always make sure themes and plugins are updated! This can be tricky with non WordPress.org hosted code, so you'll need to be on the ball. If your theme or plugin hasn't been updated in a couple years, it's likely the cause.
 
+If you need to open a ticket with your webhost, please include the XID value on the page. They can use that to debug.
+
 ### Debuggging 
 
 If you want to test if Varnish is working, go to Tools -> Varnish Status for a very simple test.
 
 If you're command line savvy, you can monitor the interactions between the plugin and Varnish. This can help you understand what's not working quite right, but it can very confusing.
 
-First find the relevant log entries in varnishlog. That will probably give you a clue. Since varnishlog logs a lot of data it might be hard to track the entries down. You can set varnishlog to log all your 503 errors by issuing the following command:
+_Command line tools require you to log in as the user account who runs Varnish, as of version 6.0. If you cannot access the following commands, open a ticket with your webhost for assistance._
+
+If you have the XID from the error, you can use that to find the specific log entry:
+
+`$ varnishlog -d -q "vxid == 123456"`
+
+From that, look for the value for FetchError:
+
+`-   FetchError     backend default: fail errno 110 (Connection timed out)`
+
+If you don't have the XID, you will need to find the relevant log entries in varnishlog to give you a clue. Since varnishlog logs a lot of data it might be hard to track the entries down. You can set varnishlog to log all your 503 errors by issuing the following command:
 
 `$ varnishlog -q 'RespStatus == 503' -g request`
 
@@ -43,10 +55,10 @@ If the error happened just a short time ago the transaction might still be in th
 
 Please see the vsl-query and varnishlog man pages for elaborations on further filtering capabilities and explanation of the various options.
 
+### Viewing Requests 
+
 To see every request made to varnish, use this:
 `varnishncsa -F "%m %U"`
 
 A full Varnish flush looks like this:
 `PURGE /.*`
-
-It's just a matter of poking at things from then on.
