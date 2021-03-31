@@ -4,9 +4,11 @@ The plugin is, _intentionally_, simple. It simply runs.
 
 ## Varnish
 
-To manually purge a page: `CURL -X PURGE https://example.com`
+To manually purge a page: `curl -X PURGE https://example.com`
 
-To purge wildcard: `CURL -X PURGE https://example.com/.*`
+To purge wildcard: `curl -X PURGE https://example.com/.*`
+
+If you're using a proxy (like Cloudflare or Sucuri), you'll need some variant of this: `curl -X PURGE "https://123.45.67.89/" -H "host:www.example.com"`
 
 ### Debuggging 
 
@@ -14,34 +16,20 @@ If you want to test if Varnish is working, go to Tools -> Varnish Status for a v
 
 If you're command line savvy, you can monitor the interactions between the plugin and Varnish. This can help you understand what's not working quite right, but it can very confusing.
 
+First find the relevant log entries in varnishlog. That will probably give you a clue. Since varnishlog logs a lot of data it might be hard to track the entries down. You can set varnishlog to log all your 503 errors by issuing the following command:
+
+`$ varnishlog -q 'RespStatus == 503' -g request`
+
+If the error happened just a short time ago the transaction might still be in the shared memory log segment. To get varnishlog to process the whole shared memory log just add the ‘-d’ parameter:
+
+`$ varnishlog -d -q 'RespStatus == 503' -g request`
+
+Please see the vsl-query and varnishlog man pages for elaborations on further filtering capabilities and explanation of the various options.
+
 To see every request made to varnish, use this:
 `varnishncsa -F "%m %U"`
 
-If you want to grab the last purge requests, it's this:
-`varnishlog -d -c -m RxRequest:PURGE`
-
-And this will show you if the WP button was used:
-`varnishlog -d -c -m RxURL:.*vhp_flush_all.*`
-
-In general, I leave the first command up and test the plugin.
-
 A full Varnish flush looks like this:
 `PURGE /.*`
-
-And a new-post (or edited post) would look like this:
-
-<pre>
-PURGE /category/uncategorized/
-PURGE /author/ipstenu/
-PURGE /author/ipstenu/feed/
-PURGE /2015/08/test-post/
-PURGE /feed/rdf/
-PURGE /feed/rss/
-PURGE /feed/
-PURGE /feed/atom/
-PURGE /comments/feed/
-PURGE /2015/08/test-post/feed/
-PURGE /
-</pre>
 
 It's just a matter of poking at things from then on.
