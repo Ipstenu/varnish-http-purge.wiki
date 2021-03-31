@@ -8,7 +8,7 @@ This plugin enables your WordPress site to communicate with Varnish to dynamical
 
 The Sample VCLs are provided with no support.
 
-*[Sample VCLs](https://github.com/Ipstenu/varnish-http-purge/wiki/Sample-VCLs)
+* [Sample VCLs](https://github.com/Ipstenu/varnish-http-purge/wiki/Sample-VCLs)
 
 ### Purging
 
