@@ -56,13 +56,15 @@ And since you're passing in the Post ID, you can go a step further and check if 
 
 ## Force Schema to HTTPS
 
-By default, Varnish doesn't care about HTTPS. Some people are acutally using https... So for them if they want to force https for purging they can do this:
+By default, Varnish doesn't care about HTTPS. Since most of us are actually using https now, if you need to force https for purging you can do this:
 
 	<?php
 	function my_varnish_schema() {
 		return 'https://';
 	}
 	add_filter( 'varnish_http_purge_schema', 'my_varnish_schema' );
+
+_Note: If you're on DreamPress, upgrade to version 5.0 of the plugin and it will automagically switch you to https. This will remain filterable, of course._
 
 ## Add event to force a purge
 
