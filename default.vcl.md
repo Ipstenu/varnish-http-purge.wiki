@@ -413,6 +413,8 @@ sub vcl_deliver {
 		set resp.http.X-Cache-Hits = obj.hits;
 	} else {
 		set resp.http.X-Cache = "MISS";
+		# Force revalidate for browser if the cache is missed.
+		set resp.http.Cache-Control = "must-revalidate, max-age=0";
 	}
 
 	# Remove headers we do not use
